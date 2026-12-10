@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Faculty Development Analytics · Ajman University TLC</title>
+<meta name="description" content="Faculty development analytics for Ajman University's Teaching and Learning Center.">
+<link rel="stylesheet" href="css/styles.css">
+<script>try{var t=localStorage.getItem("tlc.theme")||(matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light");document.documentElement.dataset.theme=t}catch(e){}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<!-- AU circular pattern: interlocking heavy + hairline rings, bleeding off the bottom-right corner (≤30% of surface) -->
+<svg class="pattern" viewBox="0 0 520 520" aria-hidden="true" fill="none">
+  <g stroke-width="10"><circle cx="330" cy="330" r="150" stroke="#39a9dc"/><circle cx="440" cy="250" r="150" stroke="#f29f00"/><circle cx="250" cy="470" r="150" stroke="#f29f00"/><circle cx="470" cy="450" r="150" stroke="#39a9dc"/></g>
+  <g stroke-width="1.5"><circle cx="330" cy="330" r="132" stroke="#39a9dc"/><circle cx="440" cy="250" r="132" stroke="#f29f00"/><circle cx="250" cy="470" r="132" stroke="#f29f00"/><circle cx="470" cy="450" r="132" stroke="#39a9dc"/></g>
+</svg>
+
+<div class="app">
+  <aside class="sidebar" id="sidebar" aria-label="Primary">
+    <div class="brand">
+      <span class="mark" aria-hidden="true"><i></i></span><img src="assets/au-logo-primary.png" alt="Ajman University" onload="this.style.display='block';this.previousElementSibling.style.display='none';this.nextElementSibling.style.display='none'" onerror="this.remove()">
+      <div><b>Ajman University</b><span>Teaching &amp; Learning Center</span></div>
+    </div>
+    <nav class="nav" id="nav" aria-label="Sections"></nav>
+    <div class="side-foot">MAKE IT HAPPEN<br><span id="foot-mode"></span></div>
+  </aside>
+  <div class="main" id="main" tabindex="-1">
+    <header class="topbar">
+      <button class="btn icon menu-btn" id="menu-btn" aria-label="Open navigation" aria-controls="sidebar" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+      <div class="grow"><span class="pill" id="mode-pill"><i></i><span></span></span></div>
+      <div class="menu">
+        <button class="btn" id="export-btn" aria-haspopup="true" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 21h16"/></svg>Export</button>
+        <div class="menu-pop" id="export-pop" role="menu">
+          <button role="menuitem" data-exp="pdf">Executive report (PDF)</button>
+          <button role="menuitem" data-exp="ppt">Success in Numbers deck (PPTX)</button>
+          <button role="menuitem" data-exp="png">Success in Numbers infographic (PNG)</button>
+        </div>
+      </div>
+      <button class="btn icon" id="theme-btn" aria-label="Toggle dark mode"><svg viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
+    </header>
+    <div id="view" aria-live="polite"></div>
+  </div>
+</div>
+<div class="overlay" id="overlay" role="dialog" aria-modal="true" aria-labelledby="modal-title"><div class="modal" id="modal"></div></div>
+<div class="toast" id="toast" role="status"></div>
+
+<script src="js/vendor/echarts.min.js"></script>
+<script src="js/vendor/supabase.min.js"></script>
+<script src="js/vendor/jspdf.umd.min.js"></script>
+<script src="js/vendor/pptxgen.min.js"></script>
+<script src="js/vendor/html2canvas.min.js"></script>
+<script src="js/vendor/xlsx.full.min.js"></script>
+<script src="js/config.js"></script>
+<script src="js/data.js"></script>
+<script src="js/seed.js"></script>
+<script src="js/db.js"></script>
+<script src="js/analytics.js"></script>
+<script src="js/media.js"></script>
+<script src="js/charts.js"></script>
+<script src="js/import.js"></script>
+<script src="js/export-pdf.js"></script>
+<script src="js/export-ppt.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
